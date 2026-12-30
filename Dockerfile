@@ -36,7 +36,8 @@ FROM node:24-alpine AS run
 WORKDIR /app
 ENV NODE_ENV=production
 
-RUN apk add --no-cache openssl
+# Pick up BusyBox security fixes between Node Alpine image rebuilds.
+RUN apk add --no-cache --upgrade busybox busybox-binsh ssl_client openssl
 
 # Runtime commands invoke Node entry points directly. npm/npx are unnecessary
 # in the final image and would add avoidable packages and vulnerabilities.
