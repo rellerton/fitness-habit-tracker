@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.3.3
+
+Updates Next.js to 16.5.3 and React to 19.3.1. Refreshes Alpine runtime packages, browser test tooling, and transitive dependencies. Includes React page-state fixes and updated Home Assistant Marketplace guidance. No database migration is required.
+
 ## v3.3.2
 
 - Dependencies: update Next.js, React, React DOM, Tailwind CSS tooling, Autoprefixer, and related minor/patch packages.

@@ -1,6 +1,6 @@
 {
   "name": "fitness-habit-tracker",
-  "version": "3.3.2",
+  "version": "3.3.3",
   "private": true,
   "browserslist": [
     "chrome 85"
@@ -9,12 +9,12 @@
     "@prisma/client": "^5.22.0",
     "next": "16.5.3",
     "prisma": "^5.22.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.13.0",
-    "@playwright/test": "1.63.0",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26",
     "@types/react": "^19",
