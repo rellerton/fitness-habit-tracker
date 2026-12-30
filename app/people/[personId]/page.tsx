@@ -523,8 +523,11 @@ function formatTrackerLabel(tracker: Tracker | null) {
 }
 
 export default function PersonPage() {
-  const routeParams = useParams<{ personId: string }>();
-  const personId = routeParams.personId;
+  const { personId } = useParams<{ personId: string }>();
+  return <PersonTracker key={personId} personId={personId} />;
+}
+
+function PersonTracker({ personId }: { personId: string }) {
   const ingressPrefix = useIngressPrefix();
 
   const [person, setPerson] = useState<Person | null>(null);
@@ -576,10 +579,7 @@ export default function PersonPage() {
   const showAddTrackerPanel =
     !hideControls && (showAddTrackerControls || trackers.length === 0);
 
-  async function loadPerson() {
-    if (!personId) return;
-
-    const res = await fetch(apiUrl(`people/${personId}`));
+  async function applyPerson(res: Response) {
     const data = await res.json().catch(() => null);
 
     if (res.ok && data?.id) {
@@ -591,11 +591,11 @@ export default function PersonPage() {
     setPerson(null);
   }
 
-  async function loadTrackers() {
-    if (!personId) return;
-    setTrackersLoaded(false);
+  function loadTrackers() {
+    return fetch(apiUrl(`trackers?personId=${encodeURIComponent(personId)}`)).then(applyTrackers);
+  }
 
-    const res = await fetch(apiUrl(`trackers?personId=${encodeURIComponent(personId)}`));
+  async function applyTrackers(res: Response) {
     const data = (await res.json().catch(() => null)) as Tracker[] | null;
 
     if (!res.ok || !Array.isArray(data)) {
@@ -633,8 +633,7 @@ export default function PersonPage() {
     setTrackersLoaded(true);
   }
 
-  async function loadTrackerTypes() {
-    const res = await fetch(apiUrl("tracker-types"));
+  async function applyTrackerTypes(res: Response) {
     const data = (await res.json().catch(() => null)) as TrackerTypeOption[] | null;
 
     if (!res.ok || !Array.isArray(data)) {
@@ -713,8 +712,7 @@ export default function PersonPage() {
     setConfirmOpen(true);
   }
 
-  async function loadSettings() {
-    const res = await fetch(apiUrl("settings"));
+  async function applySettings(res: Response) {
     const data = await res.json().catch(() => null);
     if (res.ok && (data?.weightUnit === "LBS" || data?.weightUnit === "KG")) {
       setWeightUnit(data.weightUnit);
@@ -742,6 +740,7 @@ export default function PersonPage() {
         return;
       }
 
+      setTrackersLoaded(false);
       await loadTrackers();
       setSelectedTrackerId(created.id);
       setShowAddTrackerControls(false);
@@ -858,17 +857,11 @@ export default function PersonPage() {
   }
 
   useEffect(() => {
-    setTrackers([]);
-    setSelectedTrackerId("");
-    setRound(null);
-    setRoundNumber(0);
-    setHistory([]);
-    setTrackersLoaded(false);
-    setInitialRoundResolved(false);
-    loadPerson();
+    if (!personId) return;
+    fetch(apiUrl(`people/${personId}`)).then(applyPerson);
     loadTrackers();
-    loadTrackerTypes();
-    loadSettings();
+    fetch(apiUrl("tracker-types")).then(applyTrackerTypes);
+    fetch(apiUrl("settings")).then(applySettings);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [personId]);
 

@@ -1,6 +1,6 @@
 # Fitness Habit Tracker
 
-A lightweight, self-hosted habit tracker built with Next.js and Prisma using a local SQLite database. Runs as a Home Assistant add-on (Ingress) or as a standard Docker container.
+A lightweight, self-hosted habit tracker built with Next.js and Prisma using a local SQLite database. Runs as a Home Assistant app (formerly an add-on) with ingress or as a standard Docker container.
 
 ## What it does
 
@@ -13,19 +13,19 @@ A lightweight, self-hosted habit tracker built with Next.js and Prisma using a l
 
 ## Install in Home Assistant (Ingress)
 
-1. Open Home Assistant and go to Settings -> Add-ons -> Add-on Store.
+1. In Home Assistant OS, go to Settings -> Apps -> Install app.
 2. Open the menu (top right) -> Repositories -> add:
    `https://github.com/rellerton/fitness-habit-tracker/`
-3. Find "Fitness Habit Tracker" in the add-on store and click Install.
-4. Start the add-on.
-5. Open it from the add-on page or the sidebar (Ingress).
+3. Find "Fitness Habit Tracker" in the app store and click Install.
+4. Start the app.
+5. Open it from the app page or the sidebar (Ingress).
 
 Data is stored under `/data` in Home Assistant. The default database is:
 - `database_url`: `file:/data/dev.db`
 
 ### Direct access (optional)
 
-The Add On is configured to expose a port for direct access. You can open it directly:
+The app exposes a port for direct access:
 - `http://<HA_HOST>:3000/`
 
 This is useful for iframe dashboards where ingress tokens change.
@@ -55,13 +55,13 @@ http://<host>/people/<personId>?controls=0
 
 ## Updating
 
-- Home Assistant: update the add-on from the add-on store.
+- Home Assistant: update the app from Settings -> Apps.
 
 ## Additional Docs
 
 - Docker install guide: [`docs/docker-install.md`](docs/docker-install.md)
 - Development runbook (DB backup/switching + API smoke tests): [`docs/development.md`](docs/development.md)
-- Home Assistant app distribution and future HACS companion:
+- Home Assistant app distribution and proposed Marketplace companion:
   [`docs/home-assistant-distribution.md`](docs/home-assistant-distribution.md)
 - Support: [`SUPPORT.md`](SUPPORT.md)
 - Security policy: [`SECURITY.md`](SECURITY.md)
