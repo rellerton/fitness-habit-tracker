@@ -148,13 +148,15 @@ export default function AdminPage() {
     setCats(catsArr);
   }
 
-  async function refresh() {
-    const [p, t, s] = await Promise.all([
+  function fetchAdminData() {
+    return Promise.all([
       fetchJson("people"),
       fetchJson("tracker-types?includeStats=true"),
       fetchJson("settings"),
     ]);
+  }
 
+  async function applyAdminData([p, t, s]: Awaited<ReturnType<typeof fetchAdminData>>) {
     setPeople(Array.isArray(p) ? p : []);
 
     const types = (Array.isArray(t) ? t : []) as TrackerType[];
@@ -186,6 +188,10 @@ export default function AdminPage() {
     }
   }
 
+  function refresh() {
+    return fetchAdminData().then(applyAdminData);
+  }
+
   useEffect(() => {
     refresh().catch((e) => {
       console.error("[AdminPage] refresh failed:", e);
@@ -193,17 +199,13 @@ export default function AdminPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    if (!selectedTrackerTypeId) {
-      setCats([]);
-      return;
-    }
-    loadCategories(selectedTrackerTypeId).catch((e) => {
+  function selectTrackerType(id: string) {
+    setSelectedTrackerTypeId(id);
+    loadCategories(id).catch((e) => {
       console.error("[AdminPage] loadCategories failed:", e);
       setCats([]);
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedTrackerTypeId]);
+  }
 
   async function addPerson() {
     const name = personName.trim();
@@ -896,7 +898,7 @@ export default function AdminPage() {
               aria-label="Tracker type to configure"
               className="w-full rounded-xl border border-white/10 bg-[#111111] text-slate-100 px-3 py-2 text-sm outline-none focus:border-amber-400/60 focus:ring-4 focus:ring-amber-400/10"
               value={selectedTrackerTypeId}
-              onChange={(e) => setSelectedTrackerTypeId(e.target.value)}
+              onChange={(e) => selectTrackerType(e.target.value)}
               style={{ colorScheme: "dark" }}
               disabled={busy !== null || trackerTypes.length === 0}
             >

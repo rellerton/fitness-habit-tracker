@@ -1,4 +1,4 @@
-# Home Assistant distribution and HACS
+# Home Assistant apps and Marketplace
 
 Fitness Habit Tracker currently ships as a Home Assistant app (formerly called
 an add-on). It is a containerized Next.js service with its own SQLite database
@@ -6,13 +6,13 @@ and an ingress web interface.
 
 ## How it is installed today
 
-Home Assistant OS and Supervised users add this repository to the Home Assistant
-app store, then install Fitness Habit Tracker from that repository. HACS is not
-part of this installation path.
+On Home Assistant OS, add this repository under **Settings → Apps → Install app**
+and install Fitness Habit Tracker from the app store. See the
+[installation steps](../README.md#install-in-home-assistant-ingress).
 
-HACS does not distribute Home Assistant apps or arbitrary containers. Its
-supported package types include custom integrations and dashboard plugins. This
-repository therefore should not be submitted to HACS in its current form.
+[Home Assistant Marketplace](https://www.home-assistant.io/integrations/marketplace/)
+installs community integrations, dashboard cards, themes, and templates. It
+does not install apps. Do not add this repository to Marketplace.
 
 ## What a native Home Assistant companion would look like
 
@@ -39,7 +39,7 @@ A dashboard card could be added later for a native round-wheel experience. It
 should consume Home Assistant entities and actions rather than query SQLite or a
 rotating ingress URL directly.
 
-## Work required before a HACS integration
+## Work required before a Marketplace integration
 
 1. Add authentication to the tracker API and disable unauthenticated direct
    access by default.
@@ -49,11 +49,11 @@ rotating ingress URL directly.
    relationships among people, trackers, rounds, categories, entries, and
    weights.
 4. Create a separate repository with one component under
-   `custom_components/fitness_habit_tracker`, plus `manifest.json`, `hacs.json`,
+   `custom_components/fitness_habit_tracker`, including `manifest.json`,
    a UI config flow, translations, diagnostics, tests, and documentation.
-5. Pass HACS validation and Hassfest, add Home Assistant Brands assets, and
+5. Check the Marketplace submission requirements, pass Hassfest, add brand assets, and
    publish a full GitHub Release.
 
 The containerized app should continue to use the Home Assistant app repository
-and image release workflow. The HACS integration would be an optional bridge for
+and image release workflow. A Marketplace integration would be an optional bridge for
 entities, automations, and actions.
